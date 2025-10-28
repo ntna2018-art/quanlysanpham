@@ -1,187 +1,221 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản lý sản phẩm</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý sản phẩm</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-    <style>
-        body {
-            background: linear-gradient(135deg, #e0f7fa, #b2ebf2, #80deea);
-            font-family: 'Segoe UI', sans-serif;
-            color: #00695c;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+  <style>
+    body {
+      background: linear-gradient(135deg, #e0f7fa, #b2ebf2, #80deea);
+      font-family: 'Segoe UI', sans-serif;
+      color: #00695c;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+    }
 
-        .card {
-            background-color: #f1f8e9;
-            box-shadow: 0 4px 20px rgba(0, 188, 212, 0.3);
-            border-radius: 15px;
-            padding: 30px;
-            width: 600px;
-            border: none;
-        }
+    .card {
+      background-color: #f1f8e9;
+      box-shadow: 0 4px 20px rgba(0, 188, 212, 0.3);
+      border-radius: 15px;
+      padding: 25px;
+      width: 100%;
+      max-width: 600px;
+      border: none;
+    }
 
-        h1 {
-            text-align: center;
-            color: #00acc1;
-            margin-bottom: 20px;
-            font-weight: 600;
-        }
+    h1 {
+      text-align: center;
+      color: #00acc1;
+      margin-bottom: 20px;
+      font-weight: 600;
+      font-size: 1.5rem;
+    }
 
-        /* 🌊 Input và nút Add */
-        input[type="text"] {
-            border: 2px solid #4dd0e1;
-            border-radius: 8px;
-            padding: 8px 10px;
-            width: 70%;
-            margin-right: 10px;
-            outline: none;
-            transition: 0.3s;
-        }
+    /* 🌊 Input và nút Add */
+    .input-group {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-        input[type="text"]:focus {
-            border-color: #00bcd4;
-            box-shadow: 0 0 6px #4dd0e1;
-        }
+    input[type="text"] {
+      border: 2px solid #4dd0e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      width: 70%;
+      max-width: 300px;
+      outline: none;
+      transition: 0.3s;
+    }
 
-        button {
-            background-color: #4dd0e1;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            padding: 6px 14px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+    input[type="text"]:focus {
+      border-color: #00bcd4;
+      box-shadow: 0 0 6px #4dd0e1;
+    }
 
-        button:hover {
-            background-color: #00bcd4;
-            transform: scale(1.05);
-        }
+    button {
+      background-color: #4dd0e1;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 500;
+    }
 
-        table {
-            width: 100%;
-            margin-top: 15px;
-            border-collapse: collapse;
-            text-align: center;
-            border: none;
-        }
+    button:hover {
+      background-color: #00bcd4;
+      transform: scale(1.05);
+    }
 
-        th {
-            background-color: #4dd0e1;
-            color: #00695c;
-            padding: 10px;
-            border: none;
-            border-radius: 10px 10px 0 0;
-            font-weight: 600;
-        }
+    table {
+      width: 100%;
+      margin-top: 15px;
+      border-collapse: collapse;
+      text-align: center;
+      border: none;
+    }
 
-        td {
-            background-color: #e0f7fa;
-            padding: 10px;
-            border: none;
-            transition: 0.2s ease;
-        }
-        tr:hover td {
-            background-color: #b2ebf2;
-        }
+    th {
+      background-color: #4dd0e1;
+      color: #00695c;
+      padding: 10px;
+      border: none;
+      border-radius: 10px 10px 0 0;
+      font-weight: 600;
+    }
 
-        td button {
-            font-size: 0.9em;
-            padding: 5px 10px;
-            background-color: #4dd0e1;
-        }
+    td {
+      background-color: #e0f7fa;
+      padding: 10px;
+      border: none;
+      transition: 0.2s ease;
+      word-break: break-word;
+    }
 
-        td button:hover {
-            background-color: #00bcd4;
-        }
+    tr:hover td {
+      background-color: #b2ebf2;
+    }
 
-        .container-fluid {
-            margin-top: 25px;
-        }
+    td button {
+      font-size: 0.9em;
+      padding: 5px 10px;
+      background-color: #4dd0e1;
+    }
 
-        #product_count {
-            color: #00acc1;
-            font-weight: bold;
-        }
-    </style>
+    td button:hover {
+      background-color: #00bcd4;
+    }
+
+    #product_count {
+      color: #00acc1;
+      font-weight: bold;
+    }
+
+    @media (max-width: 576px) {
+      .card {
+        padding: 20px 15px;
+      }
+      h1 {
+        font-size: 1.3rem;
+      }
+      input[type="text"] {
+        width: 100%;
+        max-width: none;
+      }
+      .input-group {
+        flex-direction: column;
+        align-items: center;
+      }
+      button {
+        width: 100%;
+      }
+      table {
+        font-size: 0.9rem;
+      }
+      td button {
+        padding: 4px 8px;
+      }
+    }
+  </style>
 </head>
 
 <body onload="show_product()">
-    <script>
-        let product_list = ['Sony', 'Xiaomi', 'Samsung', 'Iphone', 'Nokia'];
-        function show_product(){
-            table =`
-                <tr>
-                    <th>Product Name</th>
-                    <th colspan="2"><span id="product_count">${product_list.length}</span> product</th>
-                </tr>
-            `;
+  <script>
+    let product_list = ['Sony', 'Xiaomi', 'Samsung', 'Iphone', 'Nokia'];
 
-            for(var i=0; i < product_list.length; i++){
-                table += `
-                    <tr>
-                        <td>${product_list[i]}</td>
-                        <td><button onclick="edit_product(${i})">Edit</button></td>
-                        <td><button onclick="delete_product(${i})">Delete</button></td>
-                    </tr>
-                `;
-            }
-            document.getElementById('show_product_list').innerHTML = table;
-        }
+    function show_product() {
+      let table = `
+        <tr>
+          <th>Tên sản phẩm</th>
+          <th colspan="2"><span id="product_count">${product_list.length}</span> sản phẩm</th>
+        </tr>
+      `;
 
-        function update_prdcount(){
-            document.getElementById('product_count').innerHTML=product_list.length;
-        }
+      for (let i = 0; i < product_list.length; i++) {
+        table += `
+          <tr>
+            <td>${product_list[i]}</td>
+            <td><button onclick="edit_product(${i})">Sửa</button></td>
+            <td><button onclick="delete_product(${i})">Xóa</button></td>
+          </tr>
+        `;
+      }
+      document.getElementById('show_product_list').innerHTML = table;
+    }
 
-        function add_product(){
-            const newProduct = document.getElementById('add_product').value.trim();
-            if (newProduct === '' ){
-                alert("Hãy nhập tên sản phẩm!");
-                return;
-            }
-            product_list.push(newProduct);
-            document.getElementById('add_product').value='';
-            show_product();
-            update_prdcount();
-        }
+    function update_prdcount() {
+      document.getElementById('product_count').innerHTML = product_list.length;
+    }
 
-        function edit_product(index){
-            const newName= prompt("Nhập tên mới cho sản phẩm: ");
-            if(newName && newName.trim() != ""){
-                product_list[index]=newName.trim();
-                show_product();
-            }
-        }
+    function add_product() {
+      const newProduct = document.getElementById('add_product').value.trim();
+      if (newProduct === '') {
+        alert("Hãy nhập tên sản phẩm!");
+        return;
+      }
+      product_list.push(newProduct);
+      document.getElementById('add_product').value = '';
+      show_product();
+      update_prdcount();
+    }
 
-        function delete_product(index){
-            if (confirm(`Bạn có chắc chắn muốn xóa sản phẩm "${product_list[index]}" không?`)) {
-                product_list.splice(index, 1);
-                show_product();
-                update_prdcount();
-            }
-        }
-    </script>
+    function edit_product(index) {
+      const newName = prompt("Nhập tên mới cho sản phẩm:");
+      if (newName && newName.trim() !== "") {
+        product_list[index] = newName.trim();
+        show_product();
+      }
+    }
 
-    <div class="card">
-        <div>
-            <h1>🌊 Add New Product</h1>
-            <div class="text-center">
-                <input type="text" id="add_product" placeholder="New Product">
-                <button onclick="add_product()">Add</button>
-            </div>
-        </div>
+    function delete_product(index) {
+      if (confirm(`Bạn có chắc chắn muốn xóa sản phẩm "${product_list[index]}" không?`)) {
+        product_list.splice(index, 1);
+        show_product();
+        update_prdcount();
+      }
+    }
+  </script>
 
-        <div class="container-fluid">
-            <h1>🏖️ Display All Products</h1>
-            <table id="show_product_list"></table>
-        </div>
+  <div class="card">
+    <h1>🌊 Thêm sản phẩm mới</h1>
+    <div class="input-group text-center">
+      <input type="text" id="add_product" placeholder="Nhập tên sản phẩm">
+      <button onclick="add_product()">Thêm</button>
     </div>
+
+    <div class="container-fluid mt-4">
+      <h1>🏖️ Danh sách sản phẩm</h1>
+      <table id="show_product_list"></table>
+    </div>
+  </div>
 </body>
 </html>
